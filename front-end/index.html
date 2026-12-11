@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jelajahi koleksi dan kabar terbaru dari Perpustakaan Aksara.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <title>Beranda | Perpustakaan Aksara</title>
+    <style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .display-font { font-family: 'Playfair Display', serif; }
+        .book { box-shadow: inset 7px 0 8px rgb(15 23 42 / 20%), 5px 8px 14px rgb(15 23 42 / 25%); }
+        .spine { writing-mode: vertical-rl; transform: rotate(180deg); }
+        .paper-texture {
+            background-image: radial-gradient(#d6c9aa 0.65px, transparent 0.65px);
+            background-size: 13px 13px;
+        }
+    </style>
+</head>
+<body class="bg-[#faf8f2] text-slate-900 antialiased">
+    <header class="sticky top-0 z-30 border-b border-[#e8e1d3] bg-[#faf8f2]/95 backdrop-blur">
+        <nav class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-y-3 px-5 py-4 sm:px-8" aria-label="Navigasi utama">
+            <a href="#beranda" class="flex items-center gap-3">
+                <span class="grid h-11 w-11 place-items-center rounded-2xl bg-[#315c4b] text-xl font-bold text-white">A</span>
+                <span>
+                    <span class="block text-base font-bold tracking-wide">AKSARA</span>
+                    <span class="block text-[10px] font-semibold uppercase tracking-[.2em] text-slate-500">Perpustakaan</span>
+                </span>
+            </a>
+            <div class="flex flex-wrap items-center justify-end gap-x-3 gap-y-2 text-xs font-semibold sm:gap-8 sm:text-sm">
+                <a href="#beranda" class="text-slate-600 transition hover:text-[#315c4b]">Beranda</a>
+                <a href="#koleksi" class="text-slate-600 transition hover:text-[#315c4b]">Koleksi Buku</a>
+                <a href="#pengumuman" class="text-slate-600 transition hover:text-[#315c4b]">Pengumuman</a>
+                <a href="/Latiansql/login/login.php" class="rounded-full bg-[#315c4b] px-4 py-2 text-white shadow-sm transition hover:bg-[#244638] sm:px-5 sm:py-2.5">Masuk</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="beranda" class="relative isolate overflow-hidden bg-[#e9eee5]">
+            <div class="absolute inset-0 -z-10 opacity-40 paper-texture" aria-hidden="true"></div>
+            <div class="mx-auto grid min-h-[590px] max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_.9fr] lg:py-20">
+                <div class="max-w-xl">
+                    <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#cbd8cc] bg-white/70 px-4 py-2 text-xs font-bold uppercase tracking-[.18em] text-[#315c4b]">
+                        <span class="h-2 w-2 rounded-full bg-[#d49a45]"></span>
+                        Ruang untuk tumbuh
+                    </p>
+                    <h1 class="display-font text-5xl leading-[1.08] text-[#20372e] sm:text-6xl">Temukan cerita, <span class="text-[#b47732]">temukan dirimu.</span></h1>
+                    <p class="mt-6 max-w-lg text-base leading-7 text-slate-600 sm:text-lg">
+                        Selamat datang di ruang baca yang menyimpan banyak pengetahuan, inspirasi, dan petualangan baru.
+                    </p>
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="#koleksi" class="rounded-full bg-[#315c4b] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#244638]">Jelajahi Koleksi</a>
+                        <a href="/Latiansql/login/login.php" class="rounded-full border border-[#315c4b]/30 bg-white/70 px-6 py-3 text-sm font-bold text-[#315c4b] transition hover:bg-white">Masuk ke Akun</a>
+                    </div>
+                    <div class="mt-10 flex items-center gap-3 text-sm text-slate-500">
+                        <span class="flex -space-x-2">
+                            <span class="grid h-8 w-8 place-items-center rounded-full border-2 border-[#e9eee5] bg-[#d9a77d] text-xs font-bold text-white">B</span>
+                            <span class="grid h-8 w-8 place-items-center rounded-full border-2 border-[#e9eee5] bg-[#738d72] text-xs font-bold text-white">A</span>
+                            <span class="grid h-8 w-8 place-items-center rounded-full border-2 border-[#e9eee5] bg-[#bd795f] text-xs font-bold text-white">R</span>
+                        </span>
+                        <span>Tempat nyaman untuk membaca dan belajar</span>
+                    </div>
+                </div>
+
+                <div class="relative mx-auto w-full max-w-lg" aria-label="Ilustrasi rak buku">
+                    <div class="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d9c9a8]/60 blur-2xl"></div>
+                    <div class="relative flex h-[350px] items-end justify-center gap-2 px-4 sm:gap-3">
+                        <div class="book mb-2 flex h-48 w-12 items-center justify-center rounded-l-md border-l-4 border-rose-100/60 bg-gradient-to-b from-rose-400 to-rose-700 sm:w-14">
+                            <span class="spine text-[9px] font-bold tracking-[.2em] text-rose-50">KOTA HUJAN</span>
+                        </div>
+                        <div class="book flex h-60 w-14 items-center justify-center rounded-l-md border-l-4 border-amber-100/60 bg-gradient-to-b from-amber-300 to-orange-600 sm:w-16">
+                            <span class="spine text-[9px] font-bold tracking-[.2em] text-amber-50">PETA RASA</span>
+                        </div>
+                        <div class="book mb-3 flex h-44 w-12 items-center justify-center rounded-l-md border-l-4 border-teal-100/60 bg-gradient-to-b from-teal-300 to-teal-700 sm:w-14">
+                            <span class="spine text-[9px] font-bold tracking-[.2em] text-teal-50">LAUT KECIL</span>
+                        </div>
+                        <div class="book flex h-72 w-16 items-center justify-center rounded-l-md border-l-4 border-violet-100/60 bg-gradient-to-b from-violet-400 to-indigo-700 sm:w-[4.5rem]">
+                            <span class="spine text-[9px] font-bold tracking-[.2em] text-violet-50">SENI BERPIKIR</span>
+                        </div>
+                        <div class="book mb-2 flex h-56 w-14 items-center justify-center rounded-l-md border-l-4 border-sky-100/60 bg-gradient-to-b from-sky-300 to-blue-700 sm:w-16">
+                            <span class="spine text-[9px] font-bold tracking-[.2em] text-sky-50">LANGIT UTARA</span>
+                        </div>
+                        <div class="book flex h-48 w-12 items-center justify-center rounded-l-md border-l-4 border-lime-100/60 bg-gradient-to-b from-lime-300 to-emerald-700 sm:w-14">
+                            <span class="spine text-[9px] font-bold tracking-[.2em] text-lime-50">TUMBUH</span>
+                        </div>
+                    </div>
+                    <div class="relative h-5 rounded-sm bg-gradient-to-b from-[#a97750] to-[#694936] shadow-xl"></div>
+                    <div class="mx-7 h-8 rounded-b-lg bg-[#694936]"></div>
+                    <div class="absolute -right-2 top-8 grid h-16 w-16 rotate-6 place-items-center rounded-full bg-[#d49a45] text-center text-[10px] font-bold uppercase leading-4 text-white shadow-lg sm:-right-5">
+                        Buka<br>halaman<br>baru
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="koleksi" class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+            <div class="flex flex-wrap items-end justify-between gap-5">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-[.2em] text-[#b47732]">Pilihan untukmu</p>
+                    <h2 class="display-font mt-2 text-3xl font-bold text-[#20372e] sm:text-4xl">Jelajahi koleksi buku</h2>
+                    <p class="mt-3 max-w-xl text-sm leading-6 text-slate-500">Sedikit gambaran dari dunia-dunia yang menunggu untuk dibuka.</p>
+                </div>
+                <a href="/Latiansql/login/login.php" class="text-sm font-bold text-[#315c4b] hover:underline">Masuk untuk mengelola koleksi <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <article class="group rounded-2xl border border-[#e9e2d5] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <div class="grid h-44 place-items-center overflow-hidden rounded-xl bg-[#f3e7d4]">
+                        <div class="flex h-32 w-24 flex-col justify-between rounded-r-md bg-gradient-to-br from-[#d59b5b] to-[#8c583d] p-3 text-white shadow-xl transition group-hover:rotate-3">
+                            <span class="text-[9px] font-bold uppercase tracking-[.2em]">Catatan</span>
+                            <span class="display-font text-center text-lg leading-5">Jendela<br>Senja</span>
+                            <span class="text-center text-[8px] uppercase tracking-widest">Kisah fiksi</span>
+                        </div>
+                    </div>
+                    <p class="mt-5 text-xs font-bold uppercase tracking-widest text-[#b47732]">Fiksi & sastra</p>
+                    <h3 class="mt-1 text-lg font-bold text-slate-900">Cerita yang menghangatkan</h3>
+                    <p class="mt-2 text-sm leading-6 text-slate-500">Temukan kisah-kisah baru untuk menemani waktu luang.</p>
+                </article>
+                <article class="group rounded-2xl border border-[#e9e2d5] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <div class="grid h-44 place-items-center overflow-hidden rounded-xl bg-[#e5ece2]">
+                        <div class="relative grid h-32 w-32 place-items-center rounded-full bg-[#315c4b] text-center text-white shadow-xl transition group-hover:rotate-6">
+                            <span class="absolute inset-3 rounded-full border border-white/40"></span>
+                            <span class="display-font text-xl leading-6">Ruang<br>Pengetahuan</span>
+                        </div>
+                    </div>
+                    <p class="mt-5 text-xs font-bold uppercase tracking-widest text-[#b47732]">Pengetahuan</p>
+                    <h3 class="mt-1 text-lg font-bold text-slate-900">Belajar hal yang baru</h3>
+                    <p class="mt-2 text-sm leading-6 text-slate-500">Perluas wawasan dari beragam topik dan sudut pandang.</p>
+                </article>
+                <article class="group rounded-2xl border border-[#e9e2d5] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:col-span-2 lg:col-span-1">
+                    <div class="grid h-44 place-items-center overflow-hidden rounded-xl bg-[#f0e5e3]">
+                        <div class="flex items-end gap-2">
+                            <div class="h-24 w-12 -rotate-6 rounded-md bg-gradient-to-b from-[#d88b78] to-[#934e49] shadow-lg"></div>
+                            <div class="grid h-32 w-24 place-items-center rounded-md bg-gradient-to-br from-[#8d718c] to-[#51415e] text-center text-white shadow-xl transition group-hover:-rotate-3">
+                                <span class="display-font text-lg leading-5">Atlas<br>Ide</span>
+                            </div>
+                            <div class="h-28 w-12 rotate-6 rounded-md bg-gradient-to-b from-[#e1ba71] to-[#9c7040] shadow-lg"></div>
+                        </div>
+                    </div>
+                    <p class="mt-5 text-xs font-bold uppercase tracking-widest text-[#b47732]">Inspirasi</p>
+                    <h3 class="mt-1 text-lg font-bold text-slate-900">Ide untuk hari esok</h3>
+                    <p class="mt-2 text-sm leading-6 text-slate-500">Baca, renungkan, dan mulai sesuatu yang bermakna.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="pengumuman" class="bg-[#20372e] text-white">
+            <div class="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 md:grid-cols-[1fr_auto] md:items-center">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-[.2em] text-[#e2bd7a]">Pengumuman</p>
+                    <h2 class="display-font mt-2 text-3xl font-bold">Ada cerita baru menantimu.</h2>
+                    <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-300">Koleksi dan informasi perpustakaan akan terus diperbarui. Masuk untuk melihat serta mengelola data buku.</p>
+                </div>
+                <a href="/Latiansql/login/login.php" class="inline-flex w-fit items-center rounded-full bg-[#e2bd7a] px-6 py-3 text-sm font-bold text-[#20372e] transition hover:bg-[#f0d7a4]">Masuk Sekarang <span class="ml-2" aria-hidden="true">→</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-[#e8e1d3] bg-[#faf8f2]">
+        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <p class="font-bold tracking-wide text-[#315c4b]">AKSARA · Perpustakaan</p>
+            <p>Temukan ruangmu di antara halaman-halaman.</p>
+        </div>
+    </footer>
+</body>
+</html>
